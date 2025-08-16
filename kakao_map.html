@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html style="height:100%;">
+
+<head>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0, user-scalable=yes'>
+    <script type="text/javascript" id="kakao_script"></script>
+</head>
+
+<body style="margin:0;padding:0;height:100%;">
+    <div id="map" style="width:100%;height:100%;"></div>
+    <script>
+        function initKakaoMap(appKey, lat, lng) {
+            var script = document.getElementById('kakao_script');
+            script.src = "https://dapi.kakao.com/v2/maps/sdk.js?appkey=" + appKey + "&autoload=false";
+
+            script.onload = function () {
+                kakao.maps.load(function () {    // ✅ autoload = false일 때 필수
+                    const container = document.getElementById('map');
+                    const options = {
+                        center: new kakao.maps.LatLng(lat, lng),
+                        level: 5
+                    };
+                    const map = new kakao.maps.Map(container, options);
+                    new kakao.maps.Marker({
+                        position: new kakao.maps.LatLng(lat, lng),
+                        map: map
+                    });
+                });
+            }
+        }
+    </script>
+</body>
+
+</html>
